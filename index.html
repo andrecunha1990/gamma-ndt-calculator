@@ -153,10 +153,11 @@ function setLang(lang){
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml;if(d[k])el.innerHTML=d[k]});
   document.querySelectorAll('[data-i18n-alt]').forEach(el=>{const k=el.dataset.i18nAlt;if(d[k])el.alt=d[k]});
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(windows\.html|android-testers\.html|privacy\.html|\.\/|index\.html)/.test(h)){a.setAttribute('href',h.split('?')[0].split('#')[0]+'?lang='+lang)}});
   try{localStorage.setItem('gammaSiteLang',lang)}catch(e){}
 }
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-try{const saved=localStorage.getItem('gammaSiteLang');if(saved&&I18N[saved])setLang(saved)}catch(e){}
+try{const q=new URLSearchParams(location.search).get('lang');const saved=localStorage.getItem('gammaSiteLang');const init=(q&&I18N[q])?q:((saved&&I18N[saved])?saved:null);if(init)setLang(init)}catch(e){}
 </script>
 <script>document.querySelectorAll('a[href*="drive.google.com/uc"]').forEach(function(a){a.addEventListener('click',function(){try{fetch('https://abacus.jasoncameron.dev/hit/gamma-ndt-calc-8f42c1/windows-trial-downloads',{cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}})});</script>
 </body>
